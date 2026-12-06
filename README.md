@@ -29,7 +29,9 @@ https://github.com/user-attachments/assets/0840f496-575c-4ca6-83a8-87bb01a85c5f
 
 **Caeleslite Shell Preview**
 
-https://github.com/user-attachments/assets/896ea74e-f697-4c06-adef-3df270771ece
+https://github.com/user-attachments/assets/d95b3936-0803-4bd2-9360-dbcfd4bf19d3
+
+
 
 
 
