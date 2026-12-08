@@ -768,9 +768,9 @@ ShellRoot {
 
             // POWER OPTIONS BUTTON
             Rectangle {
-                width: 35
-                height: 30
-                radius: 9
+                width: 40
+                height: 36
+                radius: 10
                 anchors.horizontalCenter: parent.horizontalCenter
                 color: powerOptionsMouse.containsMouse || root.powerOptionsOpen ? "#45475a" : "#252538"
 
@@ -921,7 +921,43 @@ ShellRoot {
         }
     }
 
-    // CUSTOM POWER OPTIONS — FIXED-SIZE PANEL
+    // DESKTOP DIM — VISUAL ONLY, ALL POINTER INPUT PASSES THROUGH
+    PanelWindow {
+        id: powerOptionsDim
+
+        anchors {
+            top: true
+            bottom: true
+            left: true
+            right: true
+        }
+
+        visible: root.powerOptionsVisible
+        color: "transparent"
+
+        // An empty mask keeps this fullscreen visual layer from intercepting clicks.
+        mask: Region { width: 0; height: 0 }
+
+        // Keep the dimmer below the power panel so the options stay undimmed.
+        WlrLayershell.layer: WlrLayer.Top
+        WlrLayershell.exclusiveZone: 0
+        WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
+
+        Rectangle {
+            anchors.fill: parent
+            color: "#99000000"
+            opacity: root.powerOptionsOpen ? 1.0 : 0.0
+
+            Behavior on opacity {
+                NumberAnimation {
+                    duration: 180
+                    easing.type: Easing.OutCubic
+                }
+            }
+        }
+    }
+
+    // CUSTOM POWER OPTIONS — LARGER PANEL AND BUTTON HIT TARGETS
     PanelWindow {
         id: powerOptionsPanel
 
@@ -932,11 +968,11 @@ ShellRoot {
 
         margins {
             right: 10
-            top: (screen.height - 330) / 2
+            top: (screen.height - 380) / 2
         }
 
-        implicitWidth: 76
-        implicitHeight: 330
+        implicitWidth: 90
+        implicitHeight: 380
 
         visible: root.powerOptionsVisible
         color: "transparent"
@@ -987,9 +1023,9 @@ ShellRoot {
                             delegate: Rectangle {
                                 required property var modelData
 
-                                width: 54
-                                height: 54
-                                radius: 12
+                                width: 66
+                                height: 64
+                                radius: 13
 
                                 color: powerOptionMouse.containsMouse ? "#45475a" : "#252538"
 
