@@ -150,6 +150,17 @@ ShellRoot {
         onTriggered: root.notificationPopupPanelVisible = false
     }
 
+    // Keep the power panel alive for its slide-out, then remove its layer surface.
+    Timer {
+        id: powerOptionsHideTimer
+        interval: 350
+        repeat: false
+        onTriggered: {
+            if (!root.powerOptionsOpen)
+                root.powerOptionsVisible = false
+        }
+    }
+
     // CLOCK
     Timer {
         interval: 1000
@@ -778,12 +789,11 @@ ShellRoot {
                     cursorShape: Qt.PointingHandCursor
                     onClicked: {
                         if (root.powerOptionsOpen) {
-                            // Start the slide-out. The panel stays visible
-                            // until the animation's onStopped handler hides it.
+                            // Slide out first; the timer hides the whole surface afterward.
                             root.powerOptionsOpen = false
+                            powerOptionsHideTimer.restart()
                         } else {
-                            // Show the layer-shell surface first, then start
-                            // the slide-in on the next event-loop turn.
+                            powerOptionsHideTimer.stop()
                             root.powerOptionsVisible = true
                             Qt.callLater(() => {
                                 root.powerOptionsOpen = true
@@ -925,10 +935,8 @@ ShellRoot {
             top: (screen.height - 330) / 2
         }
 
-        // Collapse the layer-shell surface completely when hidden so its
-        // transparent area cannot intercept clicks on the desktop.
-        implicitWidth: root.powerOptionsVisible ? 76 : 0
-        implicitHeight: root.powerOptionsVisible ? 330 : 0
+        implicitWidth: 76
+        implicitHeight: 330
 
         visible: root.powerOptionsVisible
         color: "transparent"
@@ -952,10 +960,6 @@ ShellRoot {
                         duration: 280
                         easing.type: Easing.OutCubic
 
-                        onStopped: {
-                            if (!root.powerOptionsOpen)
-                                root.powerOptionsVisible = false
-                        }
                     }
                 }
 
@@ -1007,6 +1011,7 @@ ShellRoot {
                                         powerActionProcess.command = modelData.command
                                         powerActionProcess.exec(powerActionProcess.command)
                                         root.powerOptionsOpen = false
+                                        powerOptionsHideTimer.restart()
                                     }
                                 }
                             }
