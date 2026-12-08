@@ -2141,4 +2141,47 @@ ShellRoot {
             }
         }
     }
+
+    // SCREEN BORDER — VISUAL ONLY, DOES NOT INTERCEPT POINTER INPUT
+    PanelWindow {
+        id: screenBorder
+
+        anchors {
+            top: true
+            bottom: true
+            left: true
+            right: true
+        }
+
+        visible: true
+        color: "transparent"
+
+        // Empty input region keeps the border completely click-through.
+        mask: Region { width: 0; height: 0 }
+
+        WlrLayershell.layer: WlrLayer.Top
+        WlrLayershell.exclusiveZone: 0
+        WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
+
+        Rectangle {
+            anchors {
+                top: parent.top
+                bottom: parent.bottom
+                left: parent.left
+                right: parent.right
+                topMargin: 8
+                bottomMargin: 8
+                leftMargin: 10
+                rightMargin: 8
+            }
+
+            color: "transparent"
+            radius: 18
+            topLeftRadius: 18
+            bottomLeftRadius: 18
+            border.width: 2
+            border.color: "#45475a"
+        }
+    }
+
 }
