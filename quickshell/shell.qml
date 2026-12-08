@@ -1,4 +1,3 @@
-
 import QtQuick
 import Quickshell
 import Quickshell.Hyprland
@@ -65,7 +64,7 @@ ShellRoot {
         if (days > 0)
             return days + "d " + hours + "h " + minutes + "m"
 
-        return hours + "h " + minutes + "m"
+            return hours + "h " + minutes + "m"
     }
 
     // FOCUSED APPLICATION LABEL
@@ -75,31 +74,31 @@ ShellRoot {
         if (!window)
             return "🖥️ Desktop"
 
-        const appId = String(window.appId || "").toLowerCase()
+            const appId = String(window.appId || "").toLowerCase()
 
-        if (appId.includes("chrome"))
-            return "🌐 Chrome"
-        if (appId.includes("brave"))
-            return "🦁 Brave"
-        if (appId.includes("firefox"))
-            return "🦊 Firefox"
-        if (appId.includes("dolphin"))
-            return "📁 Dolphin"
-        if (appId.includes("code") || appId.includes("vscode"))
-            return "💻 Visual Studio Code"
-        if (appId.includes("terminal") || appId.includes("alacritty") || appId.includes("kitty"))
-            return "⌨️ Terminal"
-        if (appId.includes("steam"))
-            return "🎮 Steam"
-        if (appId.includes("discord"))
-            return "💬 Discord"
-        if (appId.includes("spotify"))
-            return "🎵 Spotify"
+            if (appId.includes("chrome"))
+                return "🌐 Chrome"
+                if (appId.includes("brave"))
+                    return "🦁 Brave"
+                    if (appId.includes("firefox"))
+                        return "🦊 Firefox"
+                        if (appId.includes("dolphin"))
+                            return "📁 Dolphin"
+                            if (appId.includes("code") || appId.includes("vscode"))
+                                return "💻 Visual Studio Code"
+                                if (appId.includes("terminal") || appId.includes("alacritty") || appId.includes("kitty"))
+                                    return "⌨️ Terminal"
+                                    if (appId.includes("steam"))
+                                        return "🎮 Steam"
+                                        if (appId.includes("discord"))
+                                            return "💬 Discord"
+                                            if (appId.includes("spotify"))
+                                                return "🎵 Spotify"
 
-        // Use the desktop app ID when it is available, otherwise fall back
-        // to the window title so the indicator never appears empty.
-        const name = window.appId || window.title || "Application"
-        return "▣ " + String(name).replace(/[-_.]/g, " ")
+                                                // Use the desktop app ID when it is available, otherwise fall back
+                                                // to the window title so the indicator never appears empty.
+                                                const name = window.appId || window.title || "Application"
+                                                return "▣ " + String(name).replace(/[-_.]/g, " ")
     }
 
     // OVERVIEW FUNCTIONS
@@ -237,6 +236,7 @@ ShellRoot {
             }
         }
     }
+
     Timer {
         interval: 3000
         running: root.overviewVisible && root.currentTab === 2
@@ -265,10 +265,14 @@ ShellRoot {
         id: launcher
     }
 
-    GlobalShortcut {
-        name: "launcher"
-        description: "Toggle launcher"
-        onPressed: launcher.toggle()
+    // Expose the launcher toggle over Quickshell IPC.
+    // Hyprland can call this only when the Super key is released alone.
+    IpcHandler {
+        target: "launcher"
+
+        function toggle() {
+            launcher.toggle()
+        }
     }
 
     // SIDEBAR STATUS AND QUICK CONTROLS
@@ -393,10 +397,10 @@ ShellRoot {
                     radius: 10
 
                     color: modelData.focused
-                        ? "#cba6f7"
-                        : modelData.active
-                        ? "#45475a"
-                        : "#252538"
+                    ? "#cba6f7"
+                    : modelData.active
+                    ? "#45475a"
+                    : "#252538"
 
                     Text {
                         font.family: "JetBrains Mono"
@@ -413,7 +417,6 @@ ShellRoot {
                     }
                 }
             }
-
         }
 
         // CENTERED ACTIVE-APPLICATION LABEL
@@ -454,7 +457,7 @@ ShellRoot {
 
             spacing: 8
 
-            // Clock and calendar shortcut (opens the Dashboard calendar)
+            // Clock and calendar shortcut
             Rectangle {
                 width: 39
                 height: 43
@@ -501,7 +504,7 @@ ShellRoot {
                 anchors.horizontalCenter: parent.horizontalCenter
             }
 
-            // System tray sits above the quick controls
+            // System tray
             Repeater {
                 model: SystemTray.items
 
@@ -534,14 +537,14 @@ ShellRoot {
                 anchors.horizontalCenter: parent.horizontalCenter
             }
 
-            // QUICK CONTROLS AT THE VERY BOTTOM
+            // WIFI
             Rectangle {
                 width: 35
                 height: 30
                 radius: 9
                 color: wifiMouse.containsMouse
-                    ? "#45475a"
-                    : root.wifiEnabled ? "#313244" : "#252538"
+                ? "#45475a"
+                : root.wifiEnabled ? "#313244" : "#252538"
 
                 Canvas {
                     id: wifiIcon
@@ -557,7 +560,6 @@ ShellRoot {
                         ctx.lineWidth = 2.2
                         ctx.lineCap = "round"
 
-                        // Three recognisable Wi-Fi signal arcs.
                         ctx.beginPath()
                         ctx.arc(12, 20, 18, Math.PI * 1.22, Math.PI * 1.78)
                         ctx.stroke()
@@ -568,7 +570,6 @@ ShellRoot {
                         ctx.arc(12, 20, 6, Math.PI * 1.22, Math.PI * 1.78)
                         ctx.stroke()
 
-                        // Signal point.
                         ctx.beginPath()
                         ctx.arc(12, 20, 1.6, 0, Math.PI * 2)
                         ctx.fill()
@@ -610,13 +611,14 @@ ShellRoot {
                 }
             }
 
+            // BLUETOOTH
             Rectangle {
                 width: 35
                 height: 30
                 radius: 9
                 color: bluetoothMouse.containsMouse
-                    ? "#45475a"
-                    : root.bluetoothEnabled ? "#313244" : "#252538"
+                ? "#45475a"
+                : root.bluetoothEnabled ? "#313244" : "#252538"
 
                 Canvas {
                     id: bluetoothIcon
@@ -632,8 +634,6 @@ ShellRoot {
                         ctx.lineCap = "round"
                         ctx.lineJoin = "round"
 
-                        // Bluetooth rune: central stem, upper/lower chevrons,
-                        // and the two crossing diagonals.
                         ctx.beginPath()
                         ctx.moveTo(12, 2)
                         ctx.lineTo(19, 8)
@@ -681,6 +681,7 @@ ShellRoot {
                 }
             }
 
+            // BATTERY
             Rectangle {
                 width: 39
                 height: 30
@@ -701,9 +702,9 @@ ShellRoot {
                         border.color: {
                             const level = parseInt(root.batteryLevel)
                             if (isNaN(level)) return "#7f849c"
-                            if (level <= 15) return "#f38ba8"
-                            if (level <= 30) return "#fab387"
-                            return "#a6e3a1"
+                                if (level <= 15) return "#f38ba8"
+                                    if (level <= 30) return "#fab387"
+                                        return "#a6e3a1"
                         }
                         anchors.verticalCenter: parent.verticalCenter
 
@@ -754,7 +755,7 @@ ShellRoot {
                 }
             }
 
-            // POWER OPTIONS BUTTON AT THE VERY BOTTOM
+            // POWER OPTIONS BUTTON
             Rectangle {
                 width: 35
                 height: 30
@@ -778,7 +779,7 @@ ShellRoot {
                     onClicked: {
                         if (!root.powerOptionsOpen)
                             root.powerOptionsVisible = true
-                        root.powerOptionsOpen = !root.powerOptionsOpen
+                            root.powerOptionsOpen = !root.powerOptionsOpen
                     }
                 }
             }
@@ -814,6 +815,7 @@ ShellRoot {
                 Row {
                     width: parent.width
                     height: 24
+
                     Text {
                         font.family: "JetBrains Mono"
                         text: "POWER MODE"
@@ -822,7 +824,9 @@ ShellRoot {
                         font.bold: true
                         anchors.verticalCenter: parent.verticalCenter
                     }
+
                     Item { width: 1; height: 1 }
+
                     Text {
                         font.family: "JetBrains Mono"
                         text: root.powerMode.toUpperCase()
@@ -851,6 +855,7 @@ ShellRoot {
                             anchors.leftMargin: 10
                             anchors.rightMargin: 10
                             spacing: 9
+
                             Text {
                                 font.family: "JetBrains Mono"
                                 text: modelData.symbol
@@ -858,6 +863,7 @@ ShellRoot {
                                 font.pixelSize: 14
                                 anchors.verticalCenter: parent.verticalCenter
                             }
+
                             Text {
                                 font.family: "JetBrains Mono"
                                 text: modelData.label
@@ -865,7 +871,9 @@ ShellRoot {
                                 font.pixelSize: 11
                                 anchors.verticalCenter: parent.verticalCenter
                             }
+
                             Item { width: 1; height: 1 }
+
                             Text {
                                 font.family: "JetBrains Mono"
                                 text: root.powerMode === modelData.id ? "✓" : ""
@@ -894,20 +902,26 @@ ShellRoot {
         }
     }
 
-    // CUSTOM POWER OPTIONS — TALL ICON-ONLY PANEL SLIDING IN FROM THE RIGHT
+    // CUSTOM POWER OPTIONS — FIXED-SIZE PANEL
     PanelWindow {
         id: powerOptionsPanel
+
         anchors {
             top: true
             right: true
-            bottom: true
         }
+
         margins {
             right: 10
+            top: (screen.height - 330) / 2
         }
+
         implicitWidth: 76
+        implicitHeight: 330
+
         visible: root.powerOptionsVisible
         color: "transparent"
+
         WlrLayershell.layer: WlrLayer.Overlay
         WlrLayershell.exclusiveZone: 0
         WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
@@ -918,15 +932,15 @@ ShellRoot {
 
             Item {
                 width: parent.width
-                height: 330
-                anchors.verticalCenter: parent.verticalCenter
-                // Starts beyond the panel's right edge, then slides left into view.
+                height: parent.height
+
                 x: root.powerOptionsOpen ? 0 : width
 
                 Behavior on x {
                     NumberAnimation {
                         duration: 280
                         easing.type: Easing.OutCubic
+
                         onStopped: {
                             if (!root.powerOptionsOpen)
                                 root.powerOptionsVisible = false
@@ -957,9 +971,11 @@ ShellRoot {
 
                             delegate: Rectangle {
                                 required property var modelData
+
                                 width: 54
                                 height: 54
                                 radius: 12
+
                                 color: powerOptionMouse.containsMouse ? "#45475a" : "#252538"
 
                                 Text {
@@ -975,6 +991,7 @@ ShellRoot {
                                     anchors.fill: parent
                                     hoverEnabled: true
                                     cursorShape: Qt.PointingHandCursor
+
                                     onClicked: {
                                         powerActionProcess.command = modelData.command
                                         powerActionProcess.exec(powerActionProcess.command)
@@ -995,16 +1012,20 @@ ShellRoot {
             top: true
             right: true
         }
+
         margins {
             top: 12
             right: 12
         }
+
         // Collapse the layer-shell surface completely when the popup is hidden.
         // This prevents its transparent area from intercepting clicks on the desktop.
         implicitWidth: root.notificationPopupPanelVisible ? 360 : 0
         implicitHeight: root.notificationPopupPanelVisible ? 132 : 0
+
         visible: root.notificationPopupPanelVisible && root.latestNotification !== null
         color: "transparent"
+
         WlrLayershell.layer: WlrLayer.Overlay
         WlrLayershell.exclusiveZone: 0
         WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
@@ -1199,11 +1220,7 @@ ShellRoot {
 
                     Text {
                         font.family: "JetBrains Mono"
-                        text: Qt.formatDateTime(
-                            root.clockDate,
-                            "dddd, d MMMM"
-                        )
-
+                        text: Qt.formatDateTime(root.clockDate, "dddd, d MMMM")
                         color: "#a6adc8"
                         font.pixelSize: 12
                         anchors.verticalCenter: parent.verticalCenter
@@ -1247,22 +1264,14 @@ ShellRoot {
                                 Text {
                                     font.family: "JetBrains Mono"
                                     text: modelData.symbol
-
-                                    color: root.currentTab === index
-                                    ? "#181825"
-                                    : "#cba6f7"
-
+                                    color: root.currentTab === index ? "#181825" : "#cba6f7"
                                     font.pixelSize: 17
                                 }
 
                                 Text {
                                     font.family: "JetBrains Mono"
                                     text: modelData.label
-
-                                    color: root.currentTab === index
-                                    ? "#181825"
-                                    : "#cdd6f4"
-
+                                    color: root.currentTab === index ? "#181825" : "#cdd6f4"
                                     font.pixelSize: 11
                                     font.bold: true
                                 }
@@ -1395,15 +1404,15 @@ ShellRoot {
                                                     height: 11
                                                     radius: 4
                                                     color: dayNumber === root.clockDate.getDate()
-                                                        && dayNumber <= new Date(root.clockDate.getFullYear(), root.clockDate.getMonth() + 1, 0).getDate()
-                                                        ? "#cba6f7" : "transparent"
+                                                    && dayNumber <= new Date(root.clockDate.getFullYear(), root.clockDate.getMonth() + 1, 0).getDate()
+                                                    ? "#cba6f7" : "transparent"
 
                                                     Text {
                                                         font.family: "JetBrains Mono"
                                                         anchors.centerIn: parent
                                                         text: parent.dayNumber > 0
-                                                            && parent.dayNumber <= new Date(root.clockDate.getFullYear(), root.clockDate.getMonth() + 1, 0).getDate()
-                                                            ? parent.dayNumber : ""
+                                                        && parent.dayNumber <= new Date(root.clockDate.getFullYear(), root.clockDate.getMonth() + 1, 0).getDate()
+                                                        ? parent.dayNumber : ""
                                                         color: parent.color === "#cba6f7" ? "#181825" : "#cdd6f4"
                                                         font.pixelSize: 9
                                                     }
@@ -1447,7 +1456,6 @@ ShellRoot {
                                             text: root.weatherData
                                             ? root.weatherData.nearest_area[0].areaName[0].value
                                             : "Finding location..."
-
                                             color: "#cba6f7"
                                             font.pixelSize: 12
                                         }
@@ -1461,7 +1469,6 @@ ShellRoot {
                                             text: root.weatherData
                                             ? root.weatherData.current_condition[0].temp_C + "°"
                                             : "--°"
-
                                             color: "#cdd6f4"
                                             font.pixelSize: 48
                                             font.bold: true
@@ -1476,7 +1483,6 @@ ShellRoot {
                                                 text: root.weatherData
                                                 ? root.weatherData.current_condition[0].weatherDesc[0].value
                                                 : root.weatherError || "Waiting for weather"
-
                                                 color: "#cdd6f4"
                                                 font.pixelSize: 15
                                             }
@@ -1486,7 +1492,6 @@ ShellRoot {
                                                 text: root.weatherData
                                                 ? "Feels like " + root.weatherData.current_condition[0].FeelsLikeC + "°C"
                                                 : ""
-
                                                 color: "#a6adc8"
                                                 font.pixelSize: 11
                                             }
@@ -1589,17 +1594,12 @@ ShellRoot {
                                     height: 230
                                     radius: 16
                                     color: "#313244"
-
                                     anchors.verticalCenter: parent.verticalCenter
 
                                     Image {
                                         anchors.fill: parent
                                         anchors.margins: 2
-
-                                        source: root.activePlayer
-                                        ? root.activePlayer.trackArtUrl
-                                        : ""
-
+                                        source: root.activePlayer ? root.activePlayer.trackArtUrl : ""
                                         fillMode: Image.PreserveAspectCrop
                                         asynchronous: true
                                         visible: root.activePlayer !== null
@@ -1611,9 +1611,7 @@ ShellRoot {
                                         text: "♫"
                                         color: "#cba6f7"
                                         font.pixelSize: 75
-
-                                        visible: !root.activePlayer
-                                        || root.activePlayer.trackArtUrl === ""
+                                        visible: !root.activePlayer || root.activePlayer.trackArtUrl === ""
                                     }
                                 }
 
@@ -1633,11 +1631,9 @@ ShellRoot {
                                     Text {
                                         font.family: "JetBrains Mono"
                                         width: parent.width
-
                                         text: root.activePlayer
                                         ? root.activePlayer.trackTitle || "Unknown Title"
                                         : "Nothing playing"
-
                                         color: "#cdd6f4"
                                         font.pixelSize: 22
                                         font.bold: true
@@ -1649,11 +1645,9 @@ ShellRoot {
                                     Text {
                                         font.family: "JetBrains Mono"
                                         width: parent.width
-
                                         text: root.activePlayer
                                         ? root.activePlayer.trackArtist || "Unknown Artist"
                                         : "Start playing music in an app"
-
                                         color: "#a6adc8"
                                         font.pixelSize: 14
                                         wrapMode: Text.Wrap
@@ -1662,10 +1656,7 @@ ShellRoot {
 
                                     Text {
                                         font.family: "JetBrains Mono"
-                                        text: root.activePlayer
-                                        ? root.activePlayer.identity
-                                        : ""
-
+                                        text: root.activePlayer ? root.activePlayer.identity : ""
                                         color: "#7f849c"
                                         font.pixelSize: 10
                                     }
@@ -1689,10 +1680,8 @@ ShellRoot {
 
                                             MouseArea {
                                                 anchors.fill: parent
-
                                                 onClicked: {
-                                                    if (root.activePlayer
-                                                        && root.activePlayer.canGoPrevious)
+                                                    if (root.activePlayer && root.activePlayer.canGoPrevious)
                                                         root.activePlayer.previous()
                                                 }
                                             }
@@ -1707,22 +1696,15 @@ ShellRoot {
                                             Text {
                                                 font.family: "JetBrains Mono"
                                                 anchors.centerIn: parent
-
-                                                text: root.activePlayer
-                                                && root.activePlayer.isPlaying
-                                                ? "Ⅱ"
-                                                : "▶"
-
+                                                text: root.activePlayer && root.activePlayer.isPlaying ? "Ⅱ" : "▶"
                                                 color: "#181825"
                                                 font.pixelSize: 19
                                             }
 
                                             MouseArea {
                                                 anchors.fill: parent
-
                                                 onClicked: {
-                                                    if (root.activePlayer
-                                                        && root.activePlayer.canTogglePlaying)
+                                                    if (root.activePlayer && root.activePlayer.canTogglePlaying)
                                                         root.activePlayer.togglePlaying()
                                                 }
                                             }
@@ -1744,10 +1726,8 @@ ShellRoot {
 
                                             MouseArea {
                                                 anchors.fill: parent
-
                                                 onClicked: {
-                                                    if (root.activePlayer
-                                                        && root.activePlayer.canGoNext)
+                                                    if (root.activePlayer && root.activePlayer.canGoNext)
                                                         root.activePlayer.next()
                                                 }
                                             }
@@ -1954,9 +1934,9 @@ ShellRoot {
                                     Text {
                                         font.family: "JetBrains Mono"
                                         text: "Temperature: " +
-                                            (root.gpuTemp === "N/A" ? "N/A" : root.gpuTemp + " °C") +
-                                            "    Clock: " +
-                                            (root.gpuClock === "N/A" ? "N/A" : root.gpuClock + " MHz")
+                                        (root.gpuTemp === "N/A" ? "N/A" : root.gpuTemp + " °C") +
+                                        "    Clock: " +
+                                        (root.gpuClock === "N/A" ? "N/A" : root.gpuClock + " MHz")
                                         color: "#a6adc8"
                                         font.pixelSize: 10
                                     }
@@ -2002,26 +1982,19 @@ ShellRoot {
                                         height: 48
                                         radius: 12
 
-                                        color: modelData.focused
-                                        ? "#cba6f7"
-                                        : "#313244"
+                                        color: modelData.focused ? "#cba6f7" : "#313244"
 
                                         Text {
                                             font.family: "JetBrains Mono"
                                             anchors.centerIn: parent
                                             text: modelData.name
-
-                                            color: modelData.focused
-                                            ? "#181825"
-                                            : "#cdd6f4"
-
+                                            color: modelData.focused ? "#181825" : "#cdd6f4"
                                             font.pixelSize: 14
                                         }
 
                                         MouseArea {
                                             anchors.fill: parent
                                             cursorShape: Qt.PointingHandCursor
-
                                             onClicked: {
                                                 modelData.activate()
                                                 root.closeOverview()
@@ -2089,10 +2062,7 @@ ShellRoot {
                                         Text {
                                             font.family: "JetBrains Mono"
                                             text: "Workspace " +
-                                            (modelData.workspace
-                                            ? modelData.workspace.name
-                                            : "?")
-
+                                            (modelData.workspace ? modelData.workspace.name : "?")
                                             color: "#a6adc8"
                                             font.pixelSize: 10
                                         }

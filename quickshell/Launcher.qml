@@ -83,18 +83,9 @@ PanelWindow {
             y: slideContainer.slideOffset
         }
 
-        opacity: root.open ? 1 : 0
-
         Behavior on slideOffset {
             NumberAnimation {
                 duration: 500
-                easing.type: Easing.OutCubic
-            }
-        }
-
-        Behavior on opacity {
-            NumberAnimation {
-                duration: 250
                 easing.type: Easing.OutCubic
             }
         }
@@ -109,30 +100,93 @@ PanelWindow {
             Column {
                 anchors.fill: parent
                 anchors.margins: 24
-                spacing: 18
+                spacing: 12
 
-                Row {
+                ListView {
+                    id: appList
+
                     width: parent.width
+                    height: 400
+                    clip: true
+                    spacing: 5
 
-                    Text {
-                        text: "Applications"
-                        color: "#cba6f7"
-                        font.pixelSize: 25
-                        font.bold: true
-                    }
+                    model: root.filteredApps
 
-                    Item {
-                        width: 1
-                        height: 1
-                        anchors.horizontalCenter: parent.horizontalCenter
-                    }
+                    delegate: Item {
+                        required property var modelData
 
-                    Text {
-                        text: "CAELES LITE"
-                        color: "#7f849c"
-                        font.pixelSize: 10
-                        anchors.verticalCenter: parent.verticalCenter
+                        width: appList.width
+                        height: 58
+
+                        Rectangle {
+                            anchors.fill: parent
+                            radius: 13
+
+                            color: appMouse.containsMouse
+                            ? "#31304a"
+                            : "transparent"
+
+                            Behavior on color {
+                                ColorAnimation {
+                                    duration: 120
+                                }
+                            }
+
+                            Row {
+                                anchors.fill: parent
+                                anchors.leftMargin: 14
+                                anchors.rightMargin: 14
+                                spacing: 14
+
+                                Image {
+                                    width: 32
+                                    height: 32
+
+                                    anchors.verticalCenter: parent.verticalCenter
+
+                                    source: Quickshell.iconPath(
+                                        modelData.icon,
+                                        "application-x-executable"
+                                    )
+
+                                    sourceSize.width: 32
+                                    sourceSize.height: 32
+                                    fillMode: Image.PreserveAspectFit
+                                    asynchronous: true
+                                }
+
+                                Text {
+                                    width: parent.width - 60
+                                    height: parent.height
+
+                                    text: modelData.name
+                                    color: "#cdd6f4"
+                                    font.pixelSize: 14
+
+                                    verticalAlignment: Text.AlignVCenter
+                                    elide: Text.ElideRight
+                                }
+                            }
+
+                            MouseArea {
+                                id: appMouse
+
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                cursorShape: Qt.PointingHandCursor
+
+                                onClicked: {
+                                    modelData.execute()
+                                    root.toggle()
+                                }
+                            }
+                        }
                     }
+                }
+
+                Item {
+                    width: parent.width
+                    height: 40
                 }
 
                 Rectangle {
@@ -189,91 +243,6 @@ PanelWindow {
                             }
                         }
                     }
-                }
-
-                GridView {
-                    id: appGrid
-
-                    width: parent.width
-                    height: 390
-                    clip: true
-                    cellWidth: 112
-                    cellHeight: 112
-
-                    model: root.filteredApps
-
-                    delegate: Item {
-                        required property var modelData
-
-                        width: 104
-                        height: 104
-
-                        Rectangle {
-                            anchors.fill: parent
-                            radius: 15
-
-                            color: appMouse.containsMouse
-                            ? "#31304a"
-                            : "transparent"
-
-                            Behavior on color {
-                                ColorAnimation {
-                                    duration: 120
-                                }
-                            }
-
-                            Column {
-                                anchors.centerIn: parent
-                                spacing: 9
-
-                                Image {
-                                    width: 44
-                                    height: 44
-
-                                    anchors.horizontalCenter: parent.horizontalCenter
-
-                                    source: Quickshell.iconPath(
-                                        modelData.icon,
-                                        "application-x-executable"
-                                    )
-
-                                    sourceSize.width: 44
-                                    sourceSize.height: 44
-                                    fillMode: Image.PreserveAspectFit
-                                    asynchronous: true
-                                }
-
-                                Text {
-                                    width: 88
-                                    text: modelData.name
-                                    color: "#cdd6f4"
-                                    font.pixelSize: 11
-                                    horizontalAlignment: Text.AlignHCenter
-                                    elide: Text.ElideRight
-                                }
-                            }
-
-                            MouseArea {
-                                id: appMouse
-
-                                anchors.fill: parent
-                                hoverEnabled: true
-                                cursorShape: Qt.PointingHandCursor
-
-                                onClicked: {
-                                    modelData.execute()
-                                    root.toggle()
-                                }
-                            }
-                        }
-                    }
-                }
-
-                Text {
-                    text: "Type to search  •  ENTER to launch  •  ESC to close"
-                    color: "#7f849c"
-                    font.pixelSize: 10
-                    anchors.horizontalCenter: parent.horizontalCenter
                 }
             }
         }
