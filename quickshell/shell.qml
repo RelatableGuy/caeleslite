@@ -777,9 +777,18 @@ ShellRoot {
                     hoverEnabled: true
                     cursorShape: Qt.PointingHandCursor
                     onClicked: {
-                        if (!root.powerOptionsOpen)
+                        if (root.powerOptionsOpen) {
+                            // Start the slide-out. The panel stays visible
+                            // until the animation's onStopped handler hides it.
+                            root.powerOptionsOpen = false
+                        } else {
+                            // Show the layer-shell surface first, then start
+                            // the slide-in on the next event-loop turn.
                             root.powerOptionsVisible = true
-                            root.powerOptionsOpen = !root.powerOptionsOpen
+                            Qt.callLater(() => {
+                                root.powerOptionsOpen = true
+                            })
+                        }
                     }
                 }
             }
@@ -916,8 +925,10 @@ ShellRoot {
             top: (screen.height - 330) / 2
         }
 
-        implicitWidth: 76
-        implicitHeight: 330
+        // Collapse the layer-shell surface completely when hidden so its
+        // transparent area cannot intercept clicks on the desktop.
+        implicitWidth: root.powerOptionsVisible ? 76 : 0
+        implicitHeight: root.powerOptionsVisible ? 330 : 0
 
         visible: root.powerOptionsVisible
         color: "transparent"
